@@ -666,5 +666,89 @@ Sat — Thu`:m.jsxDEV(m.Fragment,{children:["عمّان - الأردن، الص�
   .location-map, .map-embed, iframe[src*="google.com/maps"] { width: 100%; min-height: 320px; border: 0; border-radius: 18px; }
   img[src*="anwar-paris-complex"] { width: 100%; height: auto; object-fit: cover; image-rendering: auto; }
   @media (max-width: 640px) { .location-map, .map-embed, iframe[src*="google.com/maps"] { min-height: 280px; border-radius: 12px; } }
-</style></body>
+</style>
+<style id="jobs-directory-styles">
+.jobs-directory{background:var(--paper);border-top:1px solid #e3ddd1;position:relative}
+.jobs-directory__header{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;margin-bottom:34px}
+.jobs-directory__header h2{color:var(--ink);letter-spacing:-.08em;margin:16px 0 0;font-family:Noto Kufi Arabic,Noto Sans Arabic,sans-serif;font-size:clamp(31px,4.2vw,54px);font-weight:800;line-height:1.35}
+.jobs-directory__header h2 span{color:var(--green)}
+.jobs-directory__header p{max-width:360px;color:var(--muted-ink);margin:0;font-size:13px;line-height:2}
+.jobs-directory__tools{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;margin-bottom:28px}
+.jobs-directory__field{display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid #ded8cc;padding:0 15px;min-height:53px;color:var(--green)}
+.jobs-directory__field input,.jobs-directory__field select{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px;padding:14px 0}
+.jobs-directory__field select{cursor:pointer}
+.jobs-directory__summary{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #ded8cc;padding-bottom:15px;margin-bottom:18px;color:var(--muted-ink);font-size:11px}
+.jobs-directory__summary strong{color:var(--green);font-size:14px}
+.jobs-directory__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.job-card{background:#fffdf8;border:1px solid #e6e0d5;min-height:154px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.job-card:hover{border-color:#c9b68f;transform:translateY(-4px);box-shadow:0 13px 28px #1c302018}
+.job-card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.job-card__icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:#edf2ea;color:var(--green);font-family:Georgia,serif;font-size:18px;border:1px solid #d8e5d7}
+.job-card__code{color:#aaa99f;font-family:Georgia,serif;font-style:italic;font-size:12px}
+.job-card h3{color:var(--ink);font-size:14px;font-weight:800;line-height:1.75;margin:0}
+.job-card__sector{color:var(--green);font-size:10px;line-height:1.6;margin-top:auto}
+.jobs-directory__empty{display:none;border:1px dashed #cfc8b9;color:var(--muted-ink);text-align:center;padding:38px 20px;font-size:13px}
+.jobs-directory__empty.is-visible{display:block}
+@media (max-width:1000px){.jobs-directory__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.jobs-directory.section{padding:82px 0}.jobs-directory__header{display:block}.jobs-directory__header p{margin-top:18px}.jobs-directory__tools{grid-template-columns:1fr}.jobs-directory__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.job-card{min-height:145px;padding:15px}.job-card h3{font-size:13px}}
+@media (max-width:430px){.jobs-directory__grid{grid-template-columns:1fr}.jobs-directory__summary{align-items:flex-start;flex-direction:column;gap:5px}}
+</style>
+
+<script id="jobs-directory-script">
+(() => {
+  const sectors = [{"name":"القطاع الطبي والصحي","jobs":["مطلوب طبيب جلدية","مطلوب طبيب جلدية واستشاري","مطلوب طبيب جراحة تجميل","مطلوب طبيب جراحة تجميل واستشاري","مطلوب طبيب تجميل","مطلوب طبيب أسنان","مطلوب طبيب نسائية وتوليد","مطلوب طبيب أطفال","مطلوب طبيب باطنية","مطلوب طبيب قلب","مطلوب طبيب عيون","مطلوب طبيب أنف وأذن وحنجرة","مطلوب طبيب تخدير","مطلوب طبيب طوارئ","مطلوب طبيب عناية مركزة","مطلوب طبيب نفسي","مطلوب طبيب أسرة","مطلوب طبيب مسالك بولية","مطلوب طبيب عظام","مطلوب طبيب أعصاب","مطلوب طبيب جراحة عامة","مطلوب طبيب جراحة أوعية دموية","مطلوب طبيب جراحة أطفال","مطلوب طبيب أشعة","مطلوب أخصائي تمريض","مطلوب أخصائية تمريض","مطلوب أخصائي تمريض عناية مركزة","مطلوب أخصائية تمريض عناية مركزة","مطلوب أخصائي تمريض طوارئ","مطلوب أخصائية تمريض طوارئ","مطلوب أخصائي تمريض عمليات","مطلوب أخصائية تمريض عمليات","مطلوب أخصائي تمريض وعناية بالبشرة","مطلوب أخصائية تمريض وعناية بالبشرة","مطلوب صيدلي","مطلوب صيدلانية","مطلوب أخصائي مختبرات طبية","مطلوب أخصائية مختبرات طبية","مطلوب فني مختبرات طبية","مطلوب فني أشعة","مطلوب فنية أشعة","مطلوب فني تخدير","مطلوب فني أسنان","مطلوب أخصائي علاج طبيعي","مطلوب أخصائية علاج طبيعي","مطلوب أخصائي علاج وظيفي","مطلوب أخصائية علاج وظيفي","مطلوب أخصائي نطق وتخاطب","مطلوب أخصائية نطق وتخاطب","مطلوب أخصائي نفسي","مطلوب أخصائية نفسية","مطلوب أخصائي اجتماعي","مطلوب أخصائية اجتماعية","مطلوب أخصائي تغذية","مطلوب أخصائية تغذية","مطلوب أخصائي بصريات","مطلوب أخصائية بصريات"],"icon":"✚","id":"jobs-sector-1"},{"name":"الهندسة والإنشاءات والمشاريع","jobs":["مطلوب مهندس مدني","مطلوب مهندس معماري","مطلوب مهندس كهرباء","مطلوب مهندس ميكانيك","مطلوب مهندس صناعي","مطلوب مهندس اتصالات","مطلوب مهندس إلكترونيات","مطلوب مهندس إنشائي","مطلوب مهندس طرق","مطلوب مهندس مياه","مطلوب مهندس بيئي","مطلوب مهندس طاقة","مطلوب مهندس نفط","مطلوب مهندس كيميائي","مطلوب مهندس تعدين","مطلوب مهندس أجهزة وتحكم","مطلوب مهندس تكييف وتبريد","مطلوب مهندس مشاريع","مطلوب مهندس موقع","مطلوب مهندس تخطيط","مطلوب مهندس تكاليف","مطلوب مهندس عقود","مطلوب مهندس جودة","مطلوب مهندس ضمان الجودة ومراقبة الجودة","مطلوب مهندس سلامة وصحة مهنية","مطلوب مهندس سلامة","مطلوب مهندس صيانة","مطلوب مهندس موثوقية","مطلوب مدير مشروع","مطلوب مدير إنشاءات","مطلوب مدير موقع","مطلوب مراقب جودة","مطلوب مراقب إنشاءات","مطلوب مساح","مطلوب حاسب كميات","مطلوب رسام هندسي","مطلوب مشرف موقع"],"icon":"⌂","id":"jobs-sector-2"},{"name":"تقنية المعلومات والبرمجة","jobs":["مطلوب مطور برمجيات","مطلوب مهندس برمجيات","مطلوب مطور مواقع","مطلوب مطور تطبيقات","مطلوب مطور واجهات أمامية","مطلوب مطور أنظمة خلفية","مطلوب مطور متكامل","مطلوب مهندس بيانات","مطلوب محلل بيانات","مطلوب عالم بيانات","مطلوب مهندس ذكاء اصطناعي","مطلوب أخصائي ذكاء اصطناعي","مطلوب مهندس تعلم آلي","مطلوب أخصائي أمن سيبراني","مطلوب مهندس أمن سيبراني","مطلوب محلل أمن معلومات","مطلوب محلل مركز عمليات أمنية","مطلوب مختبر اختراق","مطلوب مهندس شبكات","مطلوب مسؤول شبكات","مطلوب مسؤول أنظمة","مطلوب مهندس حوسبة سحابية","مطلوب مهندس تطوير وتشغيل","مطلوب مسؤول قواعد بيانات","مطلوب مهندس قواعد بيانات","مطلوب أخصائي دعم فني","مطلوب مدير تقنية معلومات","مطلوب مدير مشاريع تقنية","مطلوب مهندس حلول تقنية","مطلوب أخصائي أنظمة تخطيط موارد المؤسسات","مطلوب أخصائي أنظمة ساب","مطلوب أخصائي ذكاء أعمال","مطلوب مصمم واجهات وتجربة مستخدم"],"icon":"⌘","id":"jobs-sector-3"},{"name":"النفط والطاقة والتصنيع","jobs":["مطلوب مهندس بترول","مطلوب مهندس حفر","مطلوب مهندس مكامن","مطلوب مهندس إنتاج","مطلوب مهندس عمليات","مطلوب مهندس خطوط أنابيب","مطلوب مهندس أجهزة وتحكم","مطلوب مهندس كهرباء صناعية","مطلوب مهندس ميكانيك صناعي","مطلوب مهندس صيانة صناعية","مطلوب مشرف صيانة","مطلوب مشرف إنتاج","مطلوب مدير إنتاج","مطلوب مدير مصنع","مطلوب مهندس تصنيع","مطلوب مهندس أتمتة صناعية","مطلوب فني كهرباء صناعية","مطلوب فني ميكانيك","مطلوب فني أجهزة وتحكم","مطلوب فني صيانة","مطلوب فني أتمتة","مطلوب فني ميكاترونكس","مطلوب فني لحام","مطلوب كهربائي صناعي","مطلوب مشغل مصنع","مطلوب مشغل عمليات","مطلوب فني معدات ثقيلة","مطلوب ميكانيكي معدات ثقيلة"],"icon":"⚙","id":"jobs-sector-4"},{"name":"اللوجستيات وسلاسل الإمداد والنقل","jobs":["مطلوب مدير لوجستيات","مطلوب مدير سلاسل إمداد","مطلوب أخصائي سلاسل إمداد","مطلوب منسق لوجستي","مطلوب مدير مستودعات","مطلوب مشرف مستودعات","مطلوب مراقب مخزون","مطلوب منسق شحن","مطلوب منسق نقل","مطلوب مدير أسطول","مطلوب مدير نقل","مطلوب أخصائي شحن","مطلوب أخصائي تخليص جمركي","مطلوب موظف مستودع","مطلوب مشغل رافعة شوكية","مطلوب سائق شاحنة","مطلوب سائق شاحنة ثقيلة","مطلوب سائق نقل","مطلوب مندوب توصيل"],"icon":"⇄","id":"jobs-sector-5"},{"name":"المحاسبة والمالية والبنوك","jobs":["مطلوب محاسب","مطلوب محاسب أول","مطلوب رئيس حسابات","مطلوب محاسب تكاليف","مطلوب محاسب مالي","مطلوب محلل مالي","مطلوب مدير مالي","مطلوب مدقق حسابات","مطلوب مدقق داخلي","مطلوب أخصائي ضرائب","مطلوب أخصائي خزينة","مطلوب محلل ائتماني","مطلوب محلل مخاطر","مطلوب أخصائي امتثال","مطلوب محلل استثمار","مطلوب موظف بنكي","مطلوب مسؤول علاقات عملاء"],"icon":"▣","id":"jobs-sector-6"},{"name":"الإدارة والموارد البشرية","jobs":["مطلوب مدير عام","مطلوب مدير عمليات","مطلوب مدير فرع","مطلوب مدير إداري","مطلوب منسق إداري","مطلوب مدير مكتب","مطلوب مدير موارد بشرية","مطلوب أخصائي موارد بشرية","مطلوب أخصائي توظيف","مطلوب أخصائي استقطاب المواهب","مطلوب أخصائي تدريب وتطوير","مطلوب أخصائي رواتب","مطلوب مدير عقود","مطلوب أخصائي عقود","مطلوب أخصائي شؤون قانونية","مطلوب أخصائي امتثال","مطلوب محلل أعمال","مطلوب أخصائي تطوير أعمال","مطلوب مدير تطوير أعمال","مطلوب مدير مشاريع","مطلوب منسق مشاريع"],"icon":"◈","id":"jobs-sector-7"},{"name":"المبيعات والتسويق","jobs":["مطلوب مدير مبيعات","مطلوب مشرف مبيعات","مطلوب مندوب مبيعات","مطلوب مندوب مبيعات طبية","مطلوب مندوب مبيعات أدوية","مطلوب مدير حسابات","مطلوب مدير حسابات رئيسية","مطلوب مسؤول تطوير أعمال","مطلوب مدير تسويق","مطلوب أخصائي تسويق","مطلوب أخصائي تسويق رقمي","مطلوب أخصائي وسائل التواصل الاجتماعي","مطلوب صانع محتوى","مطلوب أخصائي محركات البحث","مطلوب أخصائي تجارة إلكترونية","مطلوب مدير علامة تجارية","مطلوب محلل تسويق","مطلوب كاتب محتوى","مطلوب مسؤول علاقات العملاء"],"icon":"↗","id":"jobs-sector-8"},{"name":"الفنادق والمطاعم والضيافة","jobs":["مطلوب مدير فندق","مطلوب مدير مطعم","مطلوب مدير أغذية ومشروبات","مطلوب شيف تنفيذي","مطلوب مساعد شيف","مطلوب شيف","مطلوب شيف حلويات","مطلوب طباخ","مطلوب مشرف مطعم","مطلوب مشرف خدمة","مطلوب مدير تدبير فندقي","مطلوب مشرف تدبير فندقي","مطلوب موظف استقبال","مطلوب مسؤول علاقات النزلاء","مطلوب موظف حجوزات","مطلوب موظف خدمة عملاء","مطلوب مسؤول فعاليات","مطلوب منسق فعاليات","مطلوب مرشد سياحي","مطلوب موظف خدمات سياحية","مطلوب نادل","مطلوب باريستا"],"icon":"✦","id":"jobs-sector-9"},{"name":"إدارة المرافق والصيانة والعقارات","jobs":["مطلوب مدير مرافق","مطلوب مهندس مرافق","مطلوب مدير صيانة","مطلوب مشرف صيانة","مطلوب مشرف كهرباء","مطلوب مشرف ميكانيك","مطلوب مشرف تكييف وتبريد","مطلوب فني تكييف وتبريد","مطلوب فني كهرباء","مطلوب فني سباكة","مطلوب فني ميكانيك","مطلوب فني صيانة عامة","مطلوب مشرف نظافة","مطلوب مدير عقارات","مطلوب مدير أملاك","مطلوب مدير مبنى","مطلوب مسؤول تشغيل مباني"],"icon":"⌁","id":"jobs-sector-10"},{"name":"الطيران","jobs":["مطلوب مهندس صيانة طائرات","مطلوب فني صيانة طائرات","مطلوب فني إلكترونيات طائرات","مطلوب فني كهرباء طائرات","مطلوب فني ميكانيك طائرات","مطلوب أخصائي عمليات طيران","مطلوب أخصائي عمليات مطار","مطلوب أخصائي سلامة طيران","مطلوب أخصائي عمليات أرضية","مطلوب أخصائي شحن جوي"],"icon":"✈","id":"jobs-sector-11"},{"name":"الزراعة والبيئة والمياه","jobs":["مطلوب مهندس زراعي","مطلوب أخصائي زراعي","مطلوب مهندس ري","مطلوب فني زراعي","مطلوب مهندس بيئي","مطلوب أخصائي بيئي","مطلوب أخصائي استدامة","مطلوب أخصائي إدارة نفايات","مطلوب أخصائي معالجة مياه","مطلوب مهندس معالجة مياه","مطلوب فني معالجة مياه"],"icon":"♧","id":"jobs-sector-12"},{"name":"السلامة والأمن","jobs":["مطلوب مدير سلامة","مطلوب مدير صحة وسلامة مهنية","مطلوب مهندس سلامة وصحة مهنية","مطلوب مسؤول سلامة","مطلوب مسؤول أمن وسلامة","مطلوب مهندس حماية من الحريق","مطلوب أخصائي حماية من الحريق","مطلوب أخصائي إدارة مخاطر","مطلوب مدير أمن","مطلوب مشرف أمن","مطلوب مشرف سلامة"],"icon":"⚠","id":"jobs-sector-13"},{"name":"التصميم والإعلام","jobs":["مطلوب مصمم جرافيك","مطلوب مصمم واجهات","مطلوب مصمم تجربة مستخدم","مطلوب مصمم داخلي","مطلوب مصمم ثلاثي الأبعاد","مطلوب مصمم موشن جرافيك","مطلوب محرر فيديو","مطلوب مصور","مطلوب مصور فيديو","مطلوب صانع محتوى","مطلوب مدير وسائل التواصل الاجتماعي","مطلوب كاتب محتوى","مطلوب مخرج فني"],"icon":"◌","id":"jobs-sector-14"},{"name":"التعليم والتدريب","jobs":["مطلوب معلم لغة إنجليزية","مطلوب معلم رياضيات","مطلوب معلم علوم","مطلوب معلم حاسوب","مطلوب معلم تربية خاصة","مطلوب معلم رياض أطفال","مطلوب مدير مدرسة","مطلوب منسق أكاديمي","مطلوب مشرف أكاديمي","مطلوب مدرب مهني","مطلوب مدرب شركات","مطلوب مدير تدريب","مطلوب أخصائي تدريب وتطوير"],"icon":"▤","id":"jobs-sector-15"}];
+  const section = document.createElement('section');
+  section.id = 'jobs';
+  section.className = 'section jobs-directory';
+  section.setAttribute('aria-labelledby','jobs-title');
+  const total = sectors.reduce((sum, sector) => sum + sector.jobs.length, 0);
+  section.innerHTML = `
+    <div class="container">
+      <div class="jobs-directory__header">
+        <div>
+          <div class="section-kicker"><span class="eyebrow-dot"></span>فرص العمل المتاحة</div>
+          <h2 id="jobs-title">اختر <span>خطوتك</span> المهنية</h2>
+        </div>
+        <p>قائمة إرشادية للوظائف المطلوبة في قطاعات متنوعة. ستتم إضافة تفاصيل كل شاغر عند توفرها.</p>
+      </div>
+      <div class="jobs-directory__tools" role="search" aria-label="البحث في الوظائف">
+        <label class="jobs-directory__field"><span aria-hidden="true">⌕</span><span class="sr-only">ابحث عن وظيفة</span><input id="jobs-search" type="search" placeholder="ابحث عن اسم الوظيفة..." autocomplete="off"></label>
+        <label class="jobs-directory__field"><span aria-hidden="true">▦</span><span class="sr-only">اختر القطاع</span><select id="jobs-sector"><option value="all">كل القطاعات</option></select></label>
+      </div>
+      <div class="jobs-directory__summary"><span>يظهر <strong id="jobs-count">${total}</strong> من أصل ${total} وظيفة</span><span>يمكن إضافة تفاصيل الشاغر لاحقًا</span></div>
+      <div id="jobs-grid" class="jobs-directory__grid"></div>
+      <div id="jobs-empty" class="jobs-directory__empty">لا توجد وظائف مطابقة لبحثك. جرّب كلمة أخرى أو اختر قطاعًا مختلفًا.</div>
+    </div>`;
+  const mount = () => {
+    if (document.querySelector('#jobs')) return;
+    const process = document.querySelector('#process');
+    if (!process && !document.querySelector('.process-section')) {
+      requestAnimationFrame(mount);
+      return;
+    }
+    const anchor = process ? process.closest('section') || process : document.querySelector('.process-section');
+    anchor.parentNode.insertBefore(section, anchor);
+    const sectorSelect = section.querySelector('#jobs-sector');
+  const searchInput = section.querySelector('#jobs-search');
+  const grid = section.querySelector('#jobs-grid');
+  const count = section.querySelector('#jobs-count');
+  const empty = section.querySelector('#jobs-empty');
+  sectors.forEach((sector, index) => {
+    const option = document.createElement('option'); option.value = String(index); option.textContent = sector.name; sectorSelect.appendChild(option);
+  });
+  const allJobs = sectors.flatMap((sector, sectorIndex) => sector.jobs.map((title, jobIndex) => ({title, sector: sector.name, icon: sector.icon, sectorIndex, code: `${String(sectorIndex + 1).padStart(2,'0')}.${String(jobIndex + 1).padStart(2,'0')}`})));
+  const render = () => {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    const selected = sectorSelect.value;
+    const filtered = allJobs.filter(job => (!query || job.title.toLocaleLowerCase().includes(query) || job.sector.toLocaleLowerCase().includes(query)) && (selected === 'all' || String(job.sectorIndex) === selected));
+    grid.innerHTML = filtered.map(job => `<article class="job-card"><div class="job-card__top"><span class="job-card__icon" aria-hidden="true">${job.icon}</span><span class="job-card__code">${job.code}</span></div><h3>${job.title}</h3><div class="job-card__sector">${job.sector}</div></article>`).join('');
+    count.textContent = filtered.length; empty.classList.toggle('is-visible', filtered.length === 0); grid.hidden = filtered.length === 0;
+  };
+  searchInput.addEventListener('input', render); sectorSelect.addEventListener('change', render); render();
+    document.querySelectorAll('a[href="#recruitment"]').forEach(link => link.setAttribute('href','#jobs'));
+  };
+  mount();
+})();
+</script>
+</body>
 </html>
